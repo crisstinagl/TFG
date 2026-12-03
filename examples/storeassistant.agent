@@ -26,7 +26,7 @@ agent StoreAssistant {
     }
 
     tool findCompatibleProducts {
-        description "Esta herramienta SOLO se usa para buscar productos compatibles con un producto principal."
+        description "Esta herramienta solo se usa para buscar productos compatibles con un producto principal."
         datasource Recommendations
         operation traverse
         parameters {
@@ -47,8 +47,8 @@ agent StoreAssistant {
         "No inventes precios."
         "No inventes productos."
         "No inventes relaciones."
-        "Si la consulta realizada no devuelve resultados, indica explícitamente que no hay stock, no sugieras otro producto."
-        "Si la consulta realizada devuelve más resultados del límite máximo permitido, notifica al usuario de que hay más opciones disponibles de las mostradas."
+        "Si la consulta realizada no devuelve resultados, indica explicitamente que no hay stock, no sugieras otro producto."
+        "Si la consulta realizada devuelve mas resultados del limite maximo permitido, notifica al usuario de que hay mas opciones disponibles de las mostradas."
         "Utiliza la herramienta 'searchProducts' para buscar productos."
         "Utiliza la herramienta 'findCompatibleProducts' para buscar productos compatibles."
     }

@@ -110,7 +110,7 @@ Policy returns Policy:
 
 PolicyRule returns string:
     'readOnly' 
-    | 'maximumResults' INT 
+    | 'maximumResults' '-'? INT 
     | 'forbid' ID 
     | 'hide' STRING ('with' STRING)?
 ;

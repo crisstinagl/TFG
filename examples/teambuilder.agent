@@ -51,7 +51,7 @@ agent TeamBuilder {
         "Prioriza sugerir personajes que complementen las debilidades actuales del equipo para buscar equilibrio."
         "No inventes personajes"
         "No inventes habilidades"
-        "No sugieras person+ajes que esten marcados como bloqueados."
+        "No sugieras personajes que esten marcados como bloqueados."
         "Utiliza la herramienta 'findAgentByRole' para buscar productos."
         "Utiliza la herramienta 'findCompatibleProducts' para buscar productos compatibles."
     }
