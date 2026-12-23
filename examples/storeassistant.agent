@@ -1,7 +1,7 @@
 
 agent StoreAssistant {
     
-    description "Asistente para consultar productos de una tienda"
+    description "Asistente para consultar productos de una tienda."
 
     datasource Catalog {
         type mongodb

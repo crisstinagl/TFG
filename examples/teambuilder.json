@@ -1,0 +1,103 @@
+{
+    "$schema": "../schema/agent_schema.json",
+    "version": "1.0",
+    "agent": {
+        "name": "TeamBuilder",
+        "description": "Asistente para seleccionar agentes y buscar sinergias entre sus habilidades y el mapa seleccionado."
+    },
+    "dataSources": [
+        {
+            "name": "ValorantRoster",
+            "type": "mongodb",
+            "flow": "fetch-agent-profiles"
+        },
+        {
+            "name": "AbilitySynergyGraph",
+            "type": "neo4j",
+            "flow": "analyze-utility-combos"
+        }
+    ],
+    "tools": [
+        {
+            "name": "findAgentByRole",
+            "description": "Busca agentes que se encuentren desbloqueados en el roster filtrando por el rol: duelista, centinela, controlador o iniciador.",
+            "dataSource": "ValorantRoster",
+            "flow": "fetch-agent-profiles",
+            "operation": "find",
+            "parameters": [
+                {
+                    "name": "isUnlocked",
+                    "type": "boolean",
+                    "optional": false
+                }, 
+                {
+                    "name": "role",
+                    "type": "string",
+                    "optional": false
+                },
+                {
+                    "name": "allyTeam",
+                    "type": "string",
+                    "optional": true
+                }, 
+                {
+                    "name": "mapName",
+                    "type": "string",
+                    "optional": true
+                },
+                {
+                    "name": "requiresSmokes",
+                    "type": "boolean",
+                    "optional": true
+                }
+            ]
+        },
+        {
+            "name": "findSinergyForAbilities",
+            "description": "Busca que habilidades de los agentes del equipo se complementan mejor con la habilidad y la tactica seleccionadas.",
+            "dataSource": "AbilitySynergyGraph",
+            "flow": "analyze-utility-combos",
+            "operation": "traverse",
+            "parameters": [
+                {
+                    "name": "selectedAbility",
+                    "type": "string",
+                    "optional": false
+                }, 
+                {
+                    "name": "comboPhase",
+                    "type": "string",
+                    "optional": false
+                },
+                {
+                    "name": "allyTeam",
+                    "type": "string",
+                    "optional": false
+                }
+            ]
+        }
+    ],
+    "policies": {
+        "readOnly": true,
+        "maximumResults": 5,
+        "forbiddenOperations": ["delete", "update", "modifyAgentStats", "showLockedHeros"],
+        "hiddenFields": [
+            {
+                "field": "agent.internalId",
+                "mask": "[HIDDEN]"
+            },
+            {
+                "field": "player.riotId",
+                "mask": "[****]"
+            }
+        ]
+    },
+    "instructions": [
+        "Prioriza sugerir personajes que complementen las debilidades actuales del equipo para buscar equilibrio.",
+        "No inventes personajes",
+        "No inventes habilidades",
+        "No sugieras personajes que esten marcados como bloqueados.",
+        "Utiliza la herramienta 'findAgentByRole' para buscar productos.",
+        "Utiliza la herramienta 'findCompatibleProducts' para buscar productos compatibles."
+    ]
+}

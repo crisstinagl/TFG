@@ -1,0 +1,96 @@
+{
+    "$schema":"https://json-schema.org/draft-07/schema#",
+    "title": "AgentDb Format",
+    "description": "Formato JSON comun para agentes definidos con el DSL AgentDb",
+    "type": "object",
+    "required": ["version", "agent", "dataSources", "tools", "policies", "instructions"],
+    "additionalProperties": false,
+    "properties": {
+        "$schema": {
+            "type": "string"
+        },
+        "version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+$",
+            "description": "Version del formato JSON"
+        },
+        "agent": {
+            "type": "object",
+            "required": ["name"],
+            "additionalProperties": false,
+            "properties": {
+                "name": { "type": "string", "minLength": 1 },
+                "description": { "type": "string" }
+            }
+        },
+        "dataSources": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["name", "type", "flow"],
+                "additionalProperties": false,
+                "properties": {
+                    "name": { "type": "string", "minLength": 1 },
+                    "type": { "type": "string", "enum": ["mongodb", "neo4j"] },
+                    "flow": { "type": "string", "minLength": 1 }
+                }
+            }
+        },
+        "tools": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["name", "dataSource", "operation", "parameters"],
+                "additionalProperties": false,
+                "properties": {
+                    "name": { "type": "string", "minLength": 1 },
+                    "description": { "type": "string" },
+                    "dataSource": { "type": "string", "minLength": 1 },
+                    "flow": { "type": "string", "minLength": 1 },
+                    "operation": { "type": "string", "minLength": 1 },
+                    "parameters": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "required": ["name", "type", "optional"],
+                            "additionalProperties": false,
+                            "properties": {
+                                "name": { "type": "string", "minLength": 1 },
+                                "type": { "type": "string", "minLength": 1 },
+                                "optional": { "type": "boolean"}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "policies": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "readOnly": { "type": "boolean" },
+                "maximumResults": { "type": "integer", "minimum": 1 },
+                "forbiddenOperations": {
+                    "type": "array",
+                    "items": { "type": "string" }
+                },
+                "hiddenFields": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "required": ["field"],
+                        "additionalProperties": false,
+                        "properties": {
+                            "field": { "type": "string", "minLength": 1 },
+                            "mask": { "type": "string" }
+                        }
+                    }
+                }
+            }
+        },
+        "instructions": {
+            "type": "array",
+            "items": { "type": "string" }
+        }
+    }
+}

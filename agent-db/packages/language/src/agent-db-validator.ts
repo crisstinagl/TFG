@@ -32,7 +32,7 @@ export class AgentDbValidator {
         if (agent.name) {
             const firstChar = agent.name.substring(0, 1);
             if (firstChar.toUpperCase() !== firstChar) {
-                accept(`warning`, `Agent name should start with a capital.`, { node: agent, property: `name` });
+                accept(`warning`, `El nombre del agente debería empezar con una mayúscula.`, { node: agent, property: `name` });
             }
         }
     }
